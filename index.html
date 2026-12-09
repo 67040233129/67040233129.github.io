@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โปรไฟล์นักศึกษา – นางสาวจิณัฐตา สารมานิตย์</title>
+  <meta name="description" content="โปรไฟล์และผลงานของจิณัฐตา สารมานิตย์ นักศึกษาคณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#F3F1FB;      /* พื้นหลัง */
+      --card:#FFFFFF;
+      --ink:#1E1A47;        /* ตัวอักษรหลัก */
+      --muted:#5F5C80;
+      --line:#DAD6EE;
+      --accent:#FF5C8A;     /* ชมพูเข้ม */
+      --accent-soft:#FFE1EA;
+      --blue:#4B4DDB;
+      --blue-soft:#E3E3FB;
+      --radius:20px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"IBM Plex Sans Thai",system-ui,sans-serif;
+      background:var(--paper);color:var(--ink);
+      line-height:1.7;font-size:16px;
+    }
+    h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.3}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+    .layout{
+      max-width:1120px;margin:0 auto;padding:32px 20px 64px;
+      display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:start;
+    }
+
+    /* ---------- แผงโปรไฟล์ด้านซ้าย ---------- */
+    .profile{
+      position:sticky;top:24px;
+      background:var(--ink);color:#fff;
+      border-radius:28px;padding:28px;
+      overflow:hidden;
+    }
+    .photo{
+      width:100%;aspect-ratio:4/5;
+      border-radius:999px 999px 20px 20px; /* ทรงโค้งด้านบน */
+      background:var(--blue-soft) center/cover no-repeat;
+      object-fit:cover;display:block;
+      border:4px solid var(--accent);
+    }
+    .profile h1{font-size:1.5rem;margin-top:22px}
+    .profile .en{color:#BDB9E8;font-size:.95rem;margin-top:2px}
+    .facts{margin-top:18px;display:grid;gap:10px;font-size:.92rem}
+    .facts div{padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}
+    .facts b{display:block;font-weight:500;color:#BDB9E8;font-size:.8rem}
+    .contact{margin-top:20px;display:grid;gap:8px}
+    .contact a{
+      display:block;text-decoration:none;font-size:.92rem;
+      padding:10px 14px;border-radius:12px;
+      background:rgba(255,255,255,.08);
+      transition:background .2s;
+      overflow-wrap:anywhere;
+    }
+    .contact a:hover{background:var(--accent);color:var(--ink)}
+
+    /* ---------- เนื้อหาด้านขวา ---------- */
+    main{display:grid;gap:24px}
+    section{
+      background:var(--card);border-radius:var(--radius);
+      padding:28px 30px;border:1px solid var(--line);
+    }
+    section h2{font-size:1.25rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+    section h2::before{content:"";width:10px;height:26px;border-radius:5px;background:var(--accent)}
+
+    .intro{background:var(--blue);color:#fff;border:none}
+    .intro h2{color:#fff}
+    .intro h2::before{background:#fff}
+    .intro p{max-width:60ch;font-size:1.05rem}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .tag{
+      padding:4px 14px;border-radius:999px;font-size:.88rem;font-weight:500;
+      background:var(--blue-soft);color:var(--blue);
+    }
+    .intro .tag{background:rgba(255,255,255,.18);color:#fff}
+
+    /* ทักษะ */
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .skill{background:var(--paper);border-radius:16px;padding:16px}
+    .skill h3{font-size:.95rem;color:var(--blue);margin-bottom:8px}
+    .skill ul{list-style:none;display:grid;gap:4px;font-size:.95rem}
+
+    /* ผลงาน */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .project{
+      border:1px solid var(--line);border-radius:16px;padding:18px;
+      display:flex;flex-direction:column;gap:10px;
+      transition:border-color .2s,transform .2s;
+    }
+    .project:hover{border-color:var(--accent);transform:translateY(-3px)}
+    .project h3{font-size:1rem}
+    .project .tag.pink{background:var(--accent-soft);color:#C2255C;align-self:flex-start}
+    .project .tag.data{align-self:flex-start}
+
+    /* ไทม์ไลน์ */
+    .timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px;display:grid;gap:18px}
+    .timeline li{position:relative;padding-left:22px}
+    .timeline li::before{
+      content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;
+      border-radius:50%;background:var(--accent);border:2px solid #fff;
+    }
+    .timeline h3{font-size:1rem}
+    .timeline p{color:var(--muted);font-size:.93rem}
+
+    .goal{background:var(--accent-soft);border-color:transparent}
+    .goal p{font-size:1.05rem}
+    footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:8px}
+
+    /* แอนิเมชันตอนโหลดหน้า (ครั้งเดียว) */
+    @media (prefers-reduced-motion:no-preference){
+      .intro{animation:rise .7s ease-out both}
+      @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}.project{transition:none}
+    }
+
+    /* ---------- มือถือ / แท็บเล็ต ---------- */
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr}
+      .profile{position:static;display:grid;grid-template-columns:140px 1fr;gap:6px 20px;align-items:center}
+      .photo{grid-row:span 2;aspect-ratio:3/4}
+      .profile h1{margin-top:0}
+      .facts,.contact{grid-column:1/-1}
+      .skills{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:560px){
+      section{padding:22px 20px}
+      .profile{grid-template-columns:1fr}
+      .photo{grid-row:auto;width:60%;margin:0 auto;aspect-ratio:4/5}
+      .skills,.projects{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- แผงโปรไฟล์ -->
+    <aside class="profile">
+      <img class="photo" src="pic/nutty.jpg" alt="รูปโปรไฟล์ จิณัฐตา สารมานิตย์">
+      <div>
+        <h1>นางสาวจิณัฐตา สารมานิตย์</h1>
+        <p class="en">Jinutta Sanmanit</p>
+      </div>
+
+      <div class="facts">
+        <div><b>คณะ / มหาวิทยาลัย</b>คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี</div>
+        <div><b>สาขา</b>เทคโนโลยีสารสนเทศ</div>
+        <div><b>สถานะ</b>นักศึกษาปีที่ 3 ปีการศึกษา 2567</div>
+      </div>
+
+      <nav class="contact" aria-label="ช่องทางติดต่อ">
+        <a href="mailto:67040233129@udru.ac.th">อีเมล: 67040233129@udru.ac.th</a>
+        <a href="tel:0826638334">โทร: 082-663-8334</a>
+        <a href="https://github.com/67040233129" target="_blank" rel="noopener">GitHub: 67040233129</a>
+        <a href="https://www.facebook.com/jinutta.sarnmanit/" target="_blank" rel="noopener">Facebook: jinutta.sarnmanit</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="intro" aria-labelledby="about">
+        <h2 id="about">เกี่ยวกับฉัน</h2>
+        <p>นักศึกษาปีที่ 3 ที่สนใจการสร้างระบบที่ใช้งานได้จริง ตั้งแต่เว็บไซต์ ไปจนถึงการวิเคราะห์ข้อมูลและโมเดล AI</p>
+        <div class="tags">
+          <span class="tag">AI</span>
+          <span class="tag">Web Development</span>
+          <span class="tag">Cybersecurity</span>
+          <span class="tag">Data Science</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="skills">
+        <h2 id="skills">ทักษะ</h2>
+        <div class="skills">
+          <div class="skill">
+            <h3>การเขียนโปรแกรม</h3>
+            <ul><li>Python</li><li>Java</li><li>HTML / CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="skill">
+            <h3>AI และข้อมูล</h3>
+            <ul><li>TensorFlow</li><li>scikit-learn</li><li>Power BI</li><li>SQL</li></ul>
+          </div>
+          <div class="skill">
+            <h3>เครื่องมือ</h3>
+            <ul><li>Git</li><li>VS Code</li><li>Figma</li><li>Google Colab</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="projects">
+        <h2 id="projects">ผลงาน</h2>
+        <div class="projects">
+          <article class="project">
+            <span class="tag pink">เว็บ</span>
+            <h3>เว็บไซต์ที่เคยพัฒนา</h3>
+          </article>
+          <article class="project">
+            <span class="tag pink">เว็บ</span>
+            <h3>ระบบจองห้องประชุมออนไลน์</h3>
+          </article>
+          <article class="project">
+            <span class="tag data">ข้อมูล</span>
+            <h3>AI ทำนายโรคเบาหวานด้วย Machine Learning</h3>
+          </article>
+          <article class="project">
+            <span class="tag data">ข้อมูล</span>
+            <h3>Dashboard วิเคราะห์ข้อมูลร้านกาแฟ</h3>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="edu">
+        <h2 id="edu">การศึกษาและกิจกรรม</h2>
+        <ul class="timeline">
+          <li>
+            <h3>นักศึกษา คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี</h3>
+            <p>ปัจจุบัน · ชั้นปีที่ 3</p>
+          </li>
+          <li>
+            <h3>แข่งขัน UDRU Hackathon 2025</h3>
+            <p>เข้าร่วมการแข่งขัน</p>
+          </li>
+          <li>
+            <h3>ชนะเลิศโครงการด้าน IoT</h3>
+            <p>รางวัลชนะเลิศ</p>
+          </li>
+          <li>
+            <h3>กิจกรรมวังแดงเกมส์</h3>
+            <p>เข้าร่วมกิจกรรม</p>
+          </li>
+          <li>
+            <h3>โรงเรียนเตรียมอุดมศึกษาภาคตะวันออกเฉียง…</h3>
+            <p>มัธยมศึกษาตอนปลาย (ม.4–ม.6) · จบการศึกษาปี 2566</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="goal" aria-labelledby="goal">
+        <h2 id="goal">เป้าหมายในอนาคต</h2>
+        <p>นักพัฒนาระบบ · Data Scientist · Cybersecurity Analyst</p>
+      </section>
+
+      <footer>© 2025 จิณัฐตา สารมานิตย์</footer>
+    </main>
+
+  </div>
+</body>
+</html>
