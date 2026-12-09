@@ -3,46 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>โปรไฟล์นักศึกษา – นางสาวจิณัฐตา สารมานิตย์</title>
+  <title>โปรไฟล์นักศึกษา – นางสาวจิณัฐตา สารมานิตย์ 🎀</title>
   <meta name="description" content="โปรไฟล์และผลงานของจิณัฐตา สารมานิตย์ นักศึกษาคณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --paper:#FFF6FA;
-      --card:rgba(255,255,255,.92);
-      --ink:#2B2250;
-      --muted:#6D668C;
-      --line:#F0DDF0;
-      --accent:#FF6B9D;     /* ชมพูพาสเทลสดใส */
-      --accent-soft:#FFE4EE;
-      --blue:#6C63FF;       /* ม่วงครามละมุน */
-      --blue-soft:#ECEBFF;
-      --mint:#E2F7F1;
-      --mint-ink:#167C63;
-      --shadow:0 14px 36px rgba(108,99,255,.08), 0 4px 12px rgba(255,107,157,.08);
-      --radius:24px;
+      --paper:#FFF0F6;
+      --card:rgba(255,255,255,.88);
+      --ink:#4A2036;
+      --muted:#8C5872;
+      --line:#FFD1E3;
+      --accent:#FF5C93;     /* ชมพู Hello Kitty */
+      --accent-2:#FF94B8;
+      --accent-soft:#FFE3EE;
+      --cream:#FFF9FB;
+      --gold:#FFD166;
+      --shadow:0 14px 34px rgba(255,92,147,.12), 0 4px 12px rgba(255,148,184,.12);
+      --radius:26px;
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{
       font-family:"IBM Plex Sans Thai",system-ui,sans-serif;
       background:
-        radial-gradient(circle at 10% 10%, #FFE4EE 0%, transparent 38%),
-        radial-gradient(circle at 90% 15%, #E6E4FF 0%, transparent 40%),
-        radial-gradient(circle at 80% 85%, #E2F7F1 0%, transparent 38%),
-        var(--paper);
-      background-attachment:fixed;
+        linear-gradient(135deg, rgba(255,240,246,.82), rgba(255,228,240,.78)),
+        url("pic/kitty-bg.jpg") center/cover fixed no-repeat;
       color:var(--ink);
       line-height:1.7;font-size:16px;
       min-height:100vh;
+      overflow-x:hidden;
     }
     h1,h2,h3{font-family:"Prompt",sans-serif;line-height:1.35}
     a{color:inherit}
-    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+    /* ---------- อนิเมชั่นหัวใจและโบว์ลอย ---------- */
+    .floating-bg{
+      position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+    }
+    .float-item{
+      position:absolute;bottom:-40px;
+      font-size:1.3rem;opacity:.45;
+      animation:floatUp 12s linear infinite;
+    }
+    .float-item:nth-child(1){left:6%;animation-duration:11s;animation-delay:0s}
+    .float-item:nth-child(2){left:18%;animation-duration:14s;animation-delay:2s;font-size:1.1rem}
+    .float-item:nth-child(3){left:34%;animation-duration:10s;animation-delay:4s}
+    .float-item:nth-child(4){left:52%;animation-duration:15s;animation-delay:1s;font-size:1.4rem}
+    .float-item:nth-child(5){left:70%;animation-duration:12s;animation-delay:3s}
+    .float-item:nth-child(6){left:86%;animation-duration:13s;animation-delay:5s;font-size:1.15rem}
+    .float-item:nth-child(7){left:94%;animation-duration:11s;animation-delay:2.5s}
+
+    @keyframes floatUp{
+      0%{transform:translateY(0) rotate(0deg) scale(.9);opacity:0}
+      15%{opacity:.5}
+      85%{opacity:.45}
+      100%{transform:translateY(-110vh) rotate(25deg) scale(1.1);opacity:0}
+    }
 
     .layout{
+      position:relative;z-index:1;
       max-width:1120px;margin:0 auto;padding:36px 20px 64px;
       display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:start;
     }
@@ -50,147 +72,166 @@
     /* ---------- แผงโปรไฟล์ด้านซ้าย ---------- */
     .profile{
       position:sticky;top:24px;
-      background:linear-gradient(165deg, #2D235A 0%, #3E2E7A 60%, #52398E 100%);
+      background:linear-gradient(165deg, #FF6B9D 0%, #FF8FB5 52%, #FFB3CC 100%);
       color:#fff;
-      border-radius:30px;padding:28px;
-      box-shadow:0 20px 44px rgba(45,35,90,.22);
+      border-radius:32px;padding:28px;
+      border:3px solid #fff;
+      box-shadow:0 20px 44px rgba(255,92,147,.28);
       overflow:hidden;
     }
-    .profile::before{
-      content:"";position:absolute;top:-40px;right:-40px;
-      width:140px;height:140px;border-radius:50%;
-      background:radial-gradient(circle, rgba(255,107,157,.35), transparent 70%);
-      pointer-events:none;
+    .profile::after{
+      content:"🎀";position:absolute;top:14px;right:18px;
+      font-size:1.8rem;
+      animation:wiggle 3s ease-in-out infinite;
+    }
+    @keyframes wiggle{
+      0%,100%{transform:rotate(-8deg)}
+      50%{transform:rotate(8deg) scale(1.08)}
     }
     .photo-wrap{
       position:relative;
+      animation:gentleFloat 4.5s ease-in-out infinite;
+    }
+    @keyframes gentleFloat{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
     }
     .photo{
       width:100%;aspect-ratio:4/5;
-      border-radius:999px 999px 24px 24px;
-      background:var(--blue-soft) center/cover no-repeat;
+      border-radius:999px 999px 26px 26px;
+      background:#fff center/cover no-repeat;
       object-fit:cover;display:block;
-      border:4px solid #FFB3CC;
-      box-shadow:0 10px 24px rgba(0,0,0,.2);
+      border:4px solid #fff;
+      box-shadow:0 12px 26px rgba(140,40,80,.2);
     }
     .badge{
       display:inline-flex;align-items:center;gap:6px;
-      margin-top:18px;padding:4px 12px;border-radius:999px;
-      background:rgba(255,179,204,.2);color:#FFD6E5;
-      font-size:.82rem;font-weight:500;
-      border:1px solid rgba(255,179,204,.35);
+      margin-top:18px;padding:4px 14px;border-radius:999px;
+      background:rgba(255,255,255,.28);color:#fff;
+      font-size:.82rem;font-weight:600;
+      border:1px solid rgba(255,255,255,.55);
+      backdrop-filter:blur(4px);
     }
-    .profile h1{font-size:1.45rem;margin-top:10px}
-    .profile .en{color:#D4CEF5;font-size:.95rem;margin-top:2px}
+    .profile h1{font-size:1.45rem;margin-top:10px;text-shadow:0 2px 8px rgba(160,40,85,.18)}
+    .profile .en{color:#FFF0F6;font-size:.95rem;margin-top:2px}
     .facts{margin-top:18px;display:grid;gap:10px;font-size:.92rem}
-    .facts div{padding-top:10px;border-top:1px dashed rgba(255,255,255,.2)}
-    .facts b{display:block;font-weight:500;color:#FFC2D9;font-size:.8rem}
+    .facts div{padding-top:10px;border-top:1px dashed rgba(255,255,255,.45)}
+    .facts b{display:block;font-weight:600;color:#FFF5F9;font-size:.8rem}
     .contact{margin-top:20px;display:grid;gap:8px}
     .contact a{
       display:flex;align-items:center;gap:8px;
-      text-decoration:none;font-size:.9rem;
-      padding:10px 14px;border-radius:14px;
-      background:rgba(255,255,255,.1);
-      border:1px solid rgba(255,255,255,.08);
-      transition:transform .2s, background .2s, color .2s;
+      text-decoration:none;font-size:.9rem;font-weight:500;
+      padding:10px 14px;border-radius:16px;
+      background:rgba(255,255,255,.22);
+      border:1px solid rgba(255,255,255,.4);
+      transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s;
       overflow-wrap:anywhere;
     }
     .contact a:hover{
-      background:#FFB3CC;color:var(--ink);
-      transform:translateX(4px);
+      background:#fff;color:var(--accent);
+      transform:translateX(6px) scale(1.02);
     }
 
     /* ---------- เนื้อหาด้านขวา ---------- */
     main{display:grid;gap:24px}
     section{
       background:var(--card);
-      backdrop-filter:blur(8px);
+      backdrop-filter:blur(10px);
       border-radius:var(--radius);
       padding:28px 30px;
-      border:1px solid var(--line);
+      border:2px solid #fff;
       box-shadow:var(--shadow);
     }
     section h2{
       font-size:1.25rem;margin-bottom:16px;
       display:flex;align-items:center;gap:10px;
+      color:#D6336C;
     }
     section h2::before{
       content:"";width:10px;height:26px;border-radius:999px;
-      background:linear-gradient(180deg, var(--accent), var(--blue));
+      background:linear-gradient(180deg, var(--accent), var(--accent-2));
     }
 
     .intro{
-      background:linear-gradient(135deg, #6C63FF 0%, #8E6CFF 55%, #FF7AA8 100%);
-      color:#fff;border:none;
-      box-shadow:0 16px 36px rgba(108,99,255,.22);
+      background:linear-gradient(135deg, #FF6B9D 0%, #FF8CB4 55%, #FFB3CC 100%);
+      color:#fff;border:2px solid #fff;
+      box-shadow:0 16px 36px rgba(255,92,147,.24);
     }
     .intro h2{color:#fff}
-    .intro h2::before{background:#FFE4EE}
+    .intro h2::before{background:#fff}
     .intro p{max-width:60ch;font-size:1.05rem}
     .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
     .tag{
-      padding:5px 14px;border-radius:999px;font-size:.86rem;font-weight:500;
-      background:var(--blue-soft);color:var(--blue);
+      padding:5px 14px;border-radius:999px;font-size:.86rem;font-weight:600;
+      background:var(--accent-soft);color:#C2255C;
     }
     .intro .tag{
-      background:rgba(255,255,255,.22);color:#fff;
-      border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.26);color:#fff;
+      border:1px solid rgba(255,255,255,.45);
     }
 
     /* ทักษะ */
     .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .skill{
-      background:linear-gradient(180deg, #FFF9FC 0%, #F7F5FF 100%);
-      border:1px solid var(--line);
-      border-radius:18px;padding:18px;
-      transition:transform .2s, box-shadow .2s;
+      background:linear-gradient(180deg, #FFF9FC 0%, #FFEFF6 100%);
+      border:1.5px solid var(--line);
+      border-radius:20px;padding:18px;
+      transition:transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
     }
-    .skill:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(108,99,255,.1)}
-    .skill h3{font-size:.98rem;color:var(--blue);margin-bottom:10px}
+    .skill:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 12px 24px rgba(255,92,147,.16)}
+    .skill h3{font-size:.98rem;color:#D6336C;margin-bottom:10px}
     .skill ul{list-style:none;display:grid;gap:6px;font-size:.94rem}
-    .skill li::before{content:"🌸 ";font-size:.8rem}
+    .skill li::before{content:"🎀 ";font-size:.82rem}
 
     /* ผลงาน */
     .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
     .project{
-      background:#fff;
-      border:1.5px solid var(--line);border-radius:18px;padding:18px;
+      background:rgba(255,255,255,.95);
+      border:1.5px solid var(--line);border-radius:20px;padding:18px;
       display:flex;flex-direction:column;gap:10px;
-      transition:border-color .2s,transform .2s,box-shadow .2s;
+      transition:border-color .2s, transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
     }
     .project:hover{
-      border-color:var(--accent);transform:translateY(-4px);
-      box-shadow:0 12px 24px rgba(255,107,157,.14);
+      border-color:var(--accent);transform:translateY(-5px) scale(1.02);
+      box-shadow:0 14px 28px rgba(255,92,147,.18);
     }
     .project h3{font-size:1rem}
-    .project .tag.pink{background:var(--accent-soft);color:#C2255C;align-self:flex-start}
-    .project .tag.data{background:var(--mint);color:var(--mint-ink);align-self:flex-start}
+    .project .tag.pink{background:#FFE3EE;color:#C2255C;align-self:flex-start}
+    .project .tag.data{background:#FFF3D6;color:#9C6500;align-self:flex-start}
 
     /* ไทม์ไลน์ */
-    .timeline{list-style:none;border-left:2px dashed #E4C9E8;margin-left:8px;display:grid;gap:18px}
+    .timeline{list-style:none;border-left:2px dashed #FFB3CC;margin-left:8px;display:grid;gap:18px}
     .timeline li{position:relative;padding-left:22px}
     .timeline li::before{
       content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;
       border-radius:50%;background:var(--accent);border:3px solid #fff;
-      box-shadow:0 0 0 2px #FFD0E0;
+      box-shadow:0 0 0 2px #FFC2D9;
     }
     .timeline h3{font-size:1rem}
     .timeline p{color:var(--muted);font-size:.93rem}
 
     .goal{
-      background:linear-gradient(135deg, #FFE4EE 0%, #F2ECFF 100%);
-      border-color:#F5D0E2;
+      background:linear-gradient(135deg, #FFE4EE 0%, #FFF5D6 100%);
+      border-color:#fff;
     }
-    .goal p{font-size:1.05rem;font-weight:500}
-    footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:8px}
+    .goal p{font-size:1.05rem;font-weight:600;color:#9E2A55}
+    footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:8px;font-weight:500}
 
-    /* แอนิเมชันตอนโหลดหน้า (ครั้งเดียว) */
+    /* อนิเมชั่นตอนโหลดหน้าแบบไล่ลำดับ */
     @media (prefers-reduced-motion:no-preference){
-      .intro{animation:rise .7s ease-out both}
-      @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+      .profile{animation:popIn .7s cubic-bezier(.22,1,.36,1) both}
+      main section{animation:rise .65s cubic-bezier(.22,1,.36,1) both}
+      main section:nth-child(1){animation-delay:.05s}
+      main section:nth-child(2){animation-delay:.12s}
+      main section:nth-child(3){animation-delay:.19s}
+      main section:nth-child(4){animation-delay:.26s}
+      main section:nth-child(5){animation-delay:.33s}
+      @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+      @keyframes popIn{from{opacity:0;transform:scale(.95) translateY(14px)}to{opacity:1;transform:none}}
     }
     @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}.project,.skill,.contact a{transition:none}
+      html{scroll-behavior:auto}
+      .project,.skill,.contact a,.photo-wrap,.profile::after,.float-item{transition:none;animation:none}
     }
 
     /* ---------- มือถือ / แท็บเล็ต ---------- */
@@ -211,6 +252,17 @@
   </style>
 </head>
 <body>
+  <!-- อนิเมชั่นพื้นหลัง -->
+  <div class="floating-bg" aria-hidden="true">
+    <span class="float-item">🎀</span>
+    <span class="float-item">🩷</span>
+    <span class="float-item">✨</span>
+    <span class="float-item">🌸</span>
+    <span class="float-item">🎀</span>
+    <span class="float-item">💕</span>
+    <span class="float-item">✨</span>
+  </div>
+
   <div class="layout">
 
     <!-- แผงโปรไฟล์ -->
@@ -219,7 +271,7 @@
         <img class="photo" src="pic/nutty.jpg" alt="รูปโปรไฟล์ จิณัฐตา สารมานิตย์">
       </div>
       <div>
-        <span class="badge">✨ IT Student · UDRU</span>
+        <span class="badge">🎀 IT Student · UDRU</span>
         <h1>นางสาวจิณัฐตา สารมานิตย์</h1>
         <p class="en">Jinutta Sanmanit</p>
       </div>
@@ -234,13 +286,13 @@
         <a href="mailto:67040233129@udru.ac.th">✉️ อีเมล: 67040233129@udru.ac.th</a>
         <a href="tel:0826638334">📞 โทร: 082-663-8334</a>
         <a href="https://github.com/67040233129" target="_blank" rel="noopener">🐙 GitHub: 67040233129</a>
-        <a href="https://www.facebook.com/jinutta.sarnmanit/" target="_blank" rel="noopener">💙 Facebook: jinutta.sarnmanit</a>
+        <a href="https://www.facebook.com/jinutta.sarnmanit/" target="_blank" rel="noopener">🩷 Facebook: jinutta.sarnmanit</a>
       </nav>
     </aside>
 
     <main>
       <section class="intro" aria-labelledby="about">
-        <h2 id="about">✨ เกี่ยวกับฉัน</h2>
+        <h2 id="about">🎀 เกี่ยวกับฉัน</h2>
         <p>นักศึกษาปีที่ 3 ที่สนใจการสร้างระบบที่ใช้งานได้จริง ตั้งแต่เว็บไซต์ ไปจนถึงการวิเคราะห์ข้อมูลและโมเดล AI</p>
         <div class="tags">
           <span class="tag">🤖 AI</span>
@@ -251,7 +303,7 @@
       </section>
 
       <section aria-labelledby="skills">
-        <h2 id="skills">🛠️ ทักษะ</h2>
+        <h2 id="skills">✨ ทักษะ</h2>
         <div class="skills">
           <div class="skill">
             <h3>💻 การเขียนโปรแกรม</h3>
@@ -269,7 +321,7 @@
       </section>
 
       <section aria-labelledby="projects">
-        <h2 id="projects">📁 ผลงาน</h2>
+        <h2 id="projects">🌸 ผลงาน</h2>
         <div class="projects">
           <article class="project">
             <span class="tag pink">🌐 เว็บ</span>
@@ -321,7 +373,7 @@
         <p>นักพัฒนาระบบ · Data Scientist · Cybersecurity Analyst</p>
       </section>
 
-      <footer>🌷 © 2025 จิณัฐตา สารมานิตย์</footer>
+      <footer>🎀 © 2025 จิณัฐตา สารมานิตย์ 🩷</footer>
     </main>
 
   </div>
